@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Data Explorer | Mushroom Classification</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="site-header">
+
+        <div class="site-navigation">
+
+            <a href="index.html" class="site-logo">
+                Mushroom Classification
+            </a>
+
+            <nav class="site-nav">
+
+                <a href="index.html">Home</a>
+
+                <a href="data.html"
+                   class="active"
+                   aria-current="page">
+                    Data Explorer
+                </a>
+
+                <a href="guide.html">Mushroom Guide</a>
+
+                <a href="journal.html">Nature Journal</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="dashboard">
+
+        <!-- Page Introduction -->
+
+        <header class="page-header">
+
+            <p class="eyebrow">
+                DISCOVER THROUGH DATA
+            </p>
+
+            <h1>Data Explorer</h1>
+
+            <p>
+                Explore mushroom characteristics and edibility
+                classifications through data visualisations.
+                Use the filters to discover patterns and
+                relationships within the dataset.
+            </p>
+
+        </header>
+
+
+        <!-- ========================================
+             DATA FILTERS
+             ======================================== -->
+
+        <section class="control-panel">
+
+            <div class="filter-heading">
+
+                <h2>Data Filters</h2>
+
+                <svg class="filter-icon"
+                     width="24"
+                     height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <path d="M4 6h16"></path>
+                    <path d="M4 12h16"></path>
+                    <path d="M4 18h16"></path>
+
+                    <circle cx="8" cy="6" r="2"
+                            fill="#faf9f4"></circle>
+
+                    <circle cx="16" cy="12" r="2"
+                            fill="#faf9f4"></circle>
+
+                    <circle cx="10" cy="18" r="2"
+                            fill="#faf9f4"></circle>
+
+                </svg>
+
+            </div>
+
+
+            <div class="filter-container">
+
+                <!-- Cap Colour -->
+
+                <div class="filter-group">
+
+                    <label for="colourFilter">
+                        Cap Colour
+                    </label>
+
+                    <select id="colourFilter">
+
+                        <option value="all">
+                            Cap Colour
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Cap Shape -->
+
+                <div class="filter-group">
+
+                    <label for="shapeFilter">
+                        Cap Shape
+                    </label>
+
+                    <select id="shapeFilter">
+
+                        <option value="all">
+                            Cap Shape
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Cap Surface -->
+
+                <div class="filter-group">
+
+                    <label for="surfaceFilter">
+                        Cap Surface
+                    </label>
+
+                    <select id="surfaceFilter">
+
+                        <option value="all">
+                            Cap Surface
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Bruises -->
+
+                <div class="filter-group">
+
+                    <label for="bruisesFilter">
+                        Bruises
+                    </label>
+
+                    <select id="bruisesFilter">
+
+                        <option value="all">
+                            Bruises
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Odour -->
+
+                <div class="filter-group">
+
+                    <label for="odourFilter">
+                        Odour
+                    </label>
+
+                    <select id="odourFilter">
+
+                        <option value="all">
+                            Odour
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Gill Attachment -->
+
+                <div class="filter-group">
+
+                    <label for="gillAttachmentFilter">
+                        Gill Attachment
+                    </label>
+
+                    <select id="gillAttachmentFilter">
+
+                        <option value="all">
+                            Gill Attachment
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Gill Spacing -->
+
+                <div class="filter-group">
+
+                    <label for="gillSpacingFilter">
+                        Gill Spacing
+                    </label>
+
+                    <select id="gillSpacingFilter">
+
+                        <option value="all">
+                            Gill Spacing
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Gill Size -->
+
+                <div class="filter-group">
+
+                    <label for="gillSizeFilter">
+                        Gill Size
+                    </label>
+
+                    <select id="gillSizeFilter">
+
+                        <option value="all">
+                            Gill Size
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Gill Colour -->
+
+                <div class="filter-group">
+
+                    <label for="gillColourFilter">
+                        Gill Colour
+                    </label>
+
+                    <select id="gillColourFilter">
+
+                        <option value="all">
+                            Gill Colour
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Edibility Classification -->
+
+                <div class="filter-group">
+
+                    <label for="classFilter">
+                        Edibility Classification
+                    </label>
+
+                    <select id="classFilter">
+
+                        <option value="all">
+                            Edibility Classification
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Reset Filters -->
+
+                <button id="resetButton"
+                        type="button">
+
+                    Reset Filters
+
+                </button>
+
+            </div>
+
+
+            <!-- Matching Samples -->
+
+            <div class="sample-summary">
+
+                <p>Matching samples</p>
+
+                <h2 id="sampleCount"
+                    aria-live="polite">
+                    Loading...
+                </h2>
+
+                <p id="dataMessage"
+                   role="status">
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             SECTION 01
+             MUSHROOM CHARACTERISTICS
+             ======================================== -->
+
+        <section class="data-section">
+
+            <header class="section-header">
+
+                <p class="eyebrow">
+                    01 / MUSHROOM CHARACTERISTICS
+                </p>
+
+                <h2>Mushroom Characteristics</h2>
+
+                <p>
+                    Explore the different physical characteristics
+                    recorded in the mushroom dataset.
+                </p>
+
+            </header>
+
+
+            <div class="chart-grid bento-grid">
+
+
+                <!-- Chart 01: Cap Shape -->
+
+                <article class="chart-card">
+
+                    <span class="chart-number">01</span>
+
+                    <h2>Cap Shape Distribution</h2>
+
+                    <p>
+                        Distribution of different mushroom cap shapes.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="shapeDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 02: Cap Surface -->
+
+                <article class="chart-card forest-card">
+
+                    <span class="chart-number">02</span>
+
+                    <h2>Cap Surface Distribution</h2>
+
+                    <p>
+                        Different textures found on mushroom caps.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="surfaceDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 03: Cap Colour -->
+
+                <article class="chart-card wide-card chart-wide">
+
+                    <span class="chart-number">03</span>
+
+                    <h2>Cap Colour Distribution</h2>
+
+                    <p>
+                        Explore the variety of mushroom cap colours.
+                    </p>
+
+                    <div class="bar-chart-container">
+
+                        <canvas id="colourDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 04: Bruises -->
+
+                <article class="chart-card">
+
+                    <span class="chart-number">04</span>
+
+                    <h2>Bruises Distribution</h2>
+
+                    <p>
+                        Records with and without bruising.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="bruisesDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 05: Gill Colour -->
+
+                <article class="chart-card">
+
+                    <span class="chart-number">05</span>
+
+                    <h2>Gill Colour Distribution</h2>
+
+                    <p>
+                        Explore the different colours of mushroom gills.
+                    </p>
+
+                    <div class="bar-chart-container">
+
+                        <canvas id="gillColourDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 06: Odour -->
+
+                <article class="chart-card wide-card chart-wide earth-card">
+
+                    <span class="chart-number">06</span>
+
+                    <h2>Odour Distribution</h2>
+
+                    <p>
+                        Different odour categories recorded in the dataset.
+                    </p>
+
+                    <div class="bar-chart-container">
+
+                        <canvas id="odourDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 07: Gill Attachment -->
+
+                <article class="chart-card">
+
+                    <span class="chart-number">07</span>
+
+                    <h2>Gill Attachment</h2>
+
+                    <p>
+                        How mushroom gills are connected to the stem.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="gillAttachmentDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 08: Gill Spacing -->
+
+                <article class="chart-card forest-card">
+
+                    <span class="chart-number">08</span>
+
+                    <h2>Gill Spacing</h2>
+
+                    <p>
+                        Distribution of different gill spacing categories.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="gillSpacingDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 09: Gill Size -->
+
+                <article class="chart-card wide-card chart-wide">
+
+                    <span class="chart-number">09</span>
+
+                    <h2>Gill Size</h2>
+
+                    <p>
+                        Comparison of broad and narrow gills.
+                    </p>
+
+                    <div class="bar-chart-container">
+
+                        <canvas id="gillSizeDistribution"></canvas>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             SECTION 02
+             EDIBILITY CLASSIFICATION
+             ======================================== -->
+
+        <section class="data-section">
+
+            <header class="section-header">
+
+                <p class="eyebrow">
+                    02 / EDIBILITY CLASSIFICATION
+                </p>
+
+                <h2>Edibility Classification</h2>
+
+                <p>
+                    Compare edible and poisonous records
+                    and explore their relationships with
+                    different mushroom characteristics.
+                </p>
+
+                <p class="data-note">
+                    These visualisations describe dataset records
+                    and cannot establish whether a wild mushroom
+                    is safe to eat.
+                </p>
+
+            </header>
+
+
+            <div class="chart-grid bento-grid">
+
+
+                <!-- Chart 10: Overall Classification -->
+
+                <article class="chart-card">
+
+                    <span class="chart-number">10</span>
+
+                    <h2>Overall Classification</h2>
+
+                    <p>
+                        Proportion of edible and poisonous
+                        or unknown records.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="mushroomChart"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 11: Cap Shape and Edibility -->
+
+                <article class="chart-card">
+
+                    <span class="chart-number">11</span>
+
+                    <h2>Cap Shape and Edibility</h2>
+
+                    <p>
+                        Compare edibility classifications
+                        across different cap shapes.
+                    </p>
+
+                    <div class="chart-container">
+
+                        <canvas id="shapeChart"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 12: Cap Colour and Edibility -->
+
+                <article class="chart-card wide-card chart-wide">
+
+                    <span class="chart-number">12</span>
+
+                    <h2>Cap Colour and Edibility</h2>
+
+                    <p>
+                        Compare edibility classifications
+                        across different cap colours.
+                    </p>
+
+                    <div class="bar-chart-container">
+
+                        <canvas id="colourChart"></canvas>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Chart 13: Cap Surface and Edibility -->
+
+                <article class="chart-card wide-card chart-wide earth-card">
+
+                    <span class="chart-number">13</span>
+
+                    <h2>Cap Surface and Edibility</h2>
+
+                    <p>
+                        Explore the relationship between
+                        cap surface and edibility classification.
+                    </p>
+
+                    <div class="bar-chart-container">
+
+                        <canvas id="surfaceChart"></canvas>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ========================================
+             SECTION 03
+             ABOUT THE DATASET
+             ======================================== -->
+
+        <section class="dataset-section">
+
+            <p class="eyebrow">
+                03 / DATA SOURCE
+            </p>
+
+            <h2>About the Dataset</h2>
+
+            <p>
+                This project uses the Mushroom Classification Dataset,
+                containing 8,124 hypothetical samples representing
+                23 species of gilled mushrooms from the
+                Agaricus and Lepiota groups.
+                The original dataset was based on
+                The Audubon Society Field Guide to
+                North American Mushrooms (1981).
+            </p>
+
+            <p>
+                The original classification distinguished edible,
+                poisonous and unknown edibility.
+                Records of unknown edibility were combined
+                with the poisonous category.
+            </p>
+
+            <p>
+                The selected CSV file contains 10 columns,
+                including edibility classification,
+                cap shape, cap surface, cap colour, bruises,
+                odour, gill attachment, gill spacing,
+                gill size and gill colour.
+            </p>
+
+            <p>
+
+                <strong>Data source:</strong>
+
+                <a href="https://www.kaggle.com/datasets/srisyra02/mushroom-classification"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Mushroom Classification Dataset — Kaggle
+
+                </a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+
+        <p>
+            Mushroom Classification · A data visualisation project
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="data.js"></script>
+
+    <script src="spore.js"></script>
+
+</body>
+
+</html>

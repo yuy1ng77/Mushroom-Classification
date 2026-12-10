@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mushroom Classification | Nature Journal</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="journal-page">
+
+
+    <!-- Navigation -->
+
+    <header class="site-header">
+
+        <nav class="site-navigation">
+
+            <a href="index.html" class="site-logo">
+                Mushroom Classification
+            </a>
+
+            <div class="site-nav">
+
+                <a href="index.html">Home</a>
+
+                <a href="data.html">Data Explorer</a>
+
+                <a href="guide.html">Mushroom Guide</a>
+
+                <a href="journal.html" class="active">Nature Journal</a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- Nature Journal -->
+
+    <main>
+
+
+        <section id="nature-journal" class="journal-section">
+
+
+            <!-- Journal Introduction -->
+
+            <div class="journal-heading">
+
+                <p class="journal-number">
+                    RECORD YOUR DISCOVERIES
+                </p>
+
+                <h1>Nature Journal</h1>
+
+                <p class="journal-subtitle">
+                    Every walk is a chance to discover something new.
+                </p>
+
+                <p>
+                    Create your own nature journal and record
+                    your mushroom observations.
+                </p>
+
+            </div>
+
+
+            <!-- Observation Form -->
+
+            <div class="journal-form-card">
+
+                <form id="journalForm">
+
+
+                    <!-- Upload Photo -->
+
+                    <label for="journalPhoto" class="photo-upload">
+
+                        <img
+                            id="journalPreview"
+                            alt="Your mushroom photo"
+                            hidden
+                        >
+
+                        <div id="uploadPlaceholder">
+
+                            <span class="upload-icon">＋</span>
+
+                            <h3>Upload your mushroom photo</h3>
+
+                            <p>
+                                Choose a photo from your device
+                            </p>
+
+                        </div>
+
+                    </label>
+
+
+                    <input
+                        type="file"
+                        id="journalPhoto"
+                        accept="image/*"
+                        hidden
+                    >
+
+
+                    <!-- Date and Location -->
+
+                    <div class="journal-form-row">
+
+
+                        <div class="journal-field">
+
+                            <label for="journalDate">
+                                Date of observation
+                            </label>
+
+                            <input
+                                type="date"
+                                id="journalDate"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="journal-field">
+
+                            <label for="journalLocation">
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="journalLocation"
+                                placeholder="Where did you find it?"
+                                maxlength="100"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Habitat -->
+
+                    <div class="journal-field">
+
+                        <label for="journalHabitat">
+                            Habitat
+                        </label>
+
+                        <select id="journalHabitat" required>
+
+                            <option value="">Select a habitat</option>
+
+                            <option value="Woodland">
+                                Woodland
+                            </option>
+
+                            <option value="Grassland">
+                                Grassland
+                            </option>
+
+                            <option value="Garden">
+                                Garden
+                            </option>
+
+                            <option value="Mountain">
+                                Mountain
+                            </option>
+
+                            <option value="Urban area">
+                                Urban area
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Observation Notes -->
+
+                    <div class="journal-field">
+
+                        <label for="journalNotes">
+                            Observation notes
+                        </label>
+
+                        <textarea
+                            id="journalNotes"
+                            rows="5"
+                            maxlength="2000"
+                            placeholder="Describe its colour, shape, texture and surroundings..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Save Observation -->
+
+                    <button
+                        type="submit"
+                        class="journal-save-button">
+
+                        Save Observation
+
+                    </button>
+
+
+                    <!-- Privacy Information -->
+
+                    <p class="journal-privacy">
+
+                        Your observations are stored privately
+                        in this browser.
+
+                    </p>
+
+                    <p id="journalStatus" role="status"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- Saved Observations -->
+
+            <div class="journal-results">
+
+                <h3>My Observations</h3>
+
+                <p id="journalCount">
+                    0 observations recorded
+                </p>
+
+                <div id="journalGrid" class="journal-grid"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+
+        <p>
+            Mushroom Classification · A data visualisation project
+        </p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="journal.js"></script>
+    <script src="spore.js"></script>
+
+</body>
+
+</html>

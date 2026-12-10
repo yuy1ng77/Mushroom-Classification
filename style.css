@@ -1,0 +1,1896 @@
+/* ========================================
+   01. Global Styles
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: #f5f3eb;
+    color: #344536;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    font-size: 42px;
+    margin: 20px 0;
+}
+
+.dashboard {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 50px 30px;
+}
+
+.page-header {
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #78966a;
+    font-weight: bold;
+}
+
+.page-header p {
+    color: #646e60;
+    line-height: 1.6;
+}
+
+label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #a4b8a3;
+    border-radius: 6px;
+    background-color: white;
+    color: #344536;
+    font-size: 14px;
+}
+
+button {
+    background-color: #526c49;
+    color: white;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #344536;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline: 3px solid #78966a;
+    outline-offset: 3px;
+}
+
+
+/* ========================================
+   02. Navigation Bar
+======================================== */
+
+.site-header {
+    background-color: #344638;
+    padding: 25px 40px;
+}
+
+.site-navigation {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.site-logo {
+    color: #f7f5ed;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-nav a {
+    color: #d6dfcf;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 8px 0;
+    transition: color 0.3s;
+}
+
+.site-nav a:hover {
+    color: #ffffff;
+}
+
+.site-nav a.active {
+    color: #ffffff;
+    border-bottom: 2px solid #b6c5ab;
+}
+
+.page-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #cdd3c5;
+}
+
+.page-nav a {
+    color: #526c49;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.page-nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   03. Home Page
+======================================== */
+
+.home-page {
+    margin: 0;
+    background-color: #f7f5ed;
+    color: #354638;
+    font-family: Arial, sans-serif;
+}
+
+
+/* Home Hero */
+
+.home-hero {
+    min-height: 85vh;
+    background-image:
+        linear-gradient(
+            rgba(15, 30, 20, 0.28),
+            rgba(15, 30, 20, 0.48)
+        ),
+        url("images/home.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 60px 25px;
+}
+
+.home-hero-content {
+    max-width: 900px;
+    color: #ffffff;
+}
+
+.home-hero .home-eyebrow {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #e0e7d8;
+    margin-bottom: 25px;
+}
+
+.home-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 6vw, 82px);
+    font-weight: normal;
+    line-height: 1.15;
+    color: #ffffff;
+    margin: 0 0 24px;
+}
+
+.home-hero h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(18px, 2.4vw, 26px);
+    font-weight: normal;
+    color: #f5f4ed;
+    margin-bottom: 20px;
+}
+
+.home-hero .home-description {
+    max-width: 620px;
+    margin: 0 auto 35px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e4e8df;
+}
+
+
+/* Explore Button */
+
+.explore-button {
+    display: inline-block;
+    padding: 15px 34px;
+    background-color: #f5f3eb;
+    color: #344b35;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition:
+        background-color 0.3s,
+        transform 0.3s;
+}
+
+.explore-button:hover {
+    background-color: #dce5d6;
+    transform: translateY(-4px);
+}
+
+
+/* Dataset Statistics */
+
+#home-statistics {
+    scroll-margin-top: 90px;
+}
+
+.home-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background-color: #e1e8db;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 15px;
+}
+
+.stat-item:not(:last-child) {
+    border-right: 1px solid #bdcbb5;
+}
+
+.stat-item h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 42px;
+    color: #40583e;
+    margin: 0 0 12px;
+}
+
+.stat-item p {
+    font-size: 14px;
+    color: #6c7b65;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+
+/* Explore Section */
+
+.home-explore {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 30px 80px;
+}
+
+.home-section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    text-align: center;
+    color: #354638;
+    margin-bottom: 35px;
+}
+
+.home-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* Home Cards */
+
+.home-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #fffdf7;
+    border: 1px solid #cad3c3;
+    border-radius: 14px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.home-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(53, 70, 56, 0.1);
+}
+
+.home-card > img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.home-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.home-card-content h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: #354638;
+    margin: 0 0 15px;
+}
+
+.home-card-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #6b7765;
+    margin: 0 0 20px;
+}
+
+.home-card-link {
+    display: block;
+    margin-top: auto;
+    color: #506c49;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+
+/* Decorative Data Charts */
+
+.home-data-visual {
+    height: 230px;
+    background-color: #e5eade;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+}
+
+
+/* Decorative Pie Chart */
+
+.mini-pie {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    background: conic-gradient(
+        #91a486 0% 55%,
+        #bca08b 55% 85%,
+        #c8d4bd 85% 100%
+    );
+}
+
+
+/* Decorative Bar Chart */
+
+.mini-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    height: 130px;
+    border-left: 1px solid #a1ad98;
+    border-bottom: 1px solid #a1ad98;
+    padding: 0 10px;
+}
+
+.mini-bars span {
+    width: 15px;
+    border-radius: 3px 3px 0 0;
+    background-color: #91a486;
+}
+
+.mini-bars span:nth-child(1) {
+    height: 45px;
+}
+
+.mini-bars span:nth-child(2) {
+    height: 90px;
+    background-color: #b6c5ab;
+}
+
+.mini-bars span:nth-child(3) {
+    height: 65px;
+}
+
+.mini-bars span:nth-child(4) {
+    height: 110px;
+    background-color: #b6c5ab;
+}
+
+.mini-bars span:nth-child(5) {
+    height: 80px;
+}
+
+
+/* ========================================
+   04. Data Explorer
+======================================== */
+
+#data-explorer,
+#mushroom-guide {
+    scroll-margin-top: 30px;
+}
+
+
+/* Data Filters */
+
+.control-panel {
+    position: relative;
+    background-color: #faf9f4;
+    border: 1px solid #d6ded0;
+    border-radius: 24px;
+    padding: 30px;
+    margin-bottom: 40px;
+}
+
+.filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.filter-heading h2 {
+    margin: 0;
+    color: #344536;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.filter-icon {
+    color: #526b50;
+    font-size: 26px;
+}
+
+.control-panel .filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.control-panel .filter-group {
+    position: relative;
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 0;
+}
+
+
+/* Accessible Filter Labels */
+
+.control-panel .filter-group label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+
+/* Capsule Dropdowns */
+
+.control-panel .filter-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: auto;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 12px 40px 12px 20px;
+
+    background-color: #e5ebdd;
+    border: 1px solid transparent;
+    border-radius: 50px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: #43583e;
+    cursor: pointer;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23687d60' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.control-panel .filter-group select:hover {
+    background-color: #d8e2d1;
+    border-color: #b9c9b2;
+}
+
+.control-panel .filter-group select:focus {
+    background-color: #d8e2d1;
+    border-color: #78966a;
+}
+
+
+/* Reset Filters Button */
+
+.control-panel #resetButton {
+    position: absolute;
+    bottom: 35px;
+    right: 30px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background-color: #526b50;
+    color: #ffffff;
+    border: 1px solid #526b50;
+    border-radius: 50px;
+    padding: 12px 22px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.control-panel #resetButton:hover {
+    background-color: #344536;
+    border-color: #344536;
+}
+
+.control-panel #resetButton::before {
+    content: "↻";
+    font-size: 18px;
+}
+
+
+/* Matching Samples */
+
+.control-panel .sample-summary {
+    margin-top: 25px;
+    padding-top: 22px;
+    padding-right: 180px;
+    border-top: 1px solid #d6ded0;
+}
+
+.control-panel .sample-summary > p {
+    color: #788474;
+    font-size: 14px;
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+.control-panel #sampleCount {
+    color: #344536;
+    font-size: 36px;
+    font-weight: 600;
+    font-family: Georgia, serif;
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.control-panel #dataMessage {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #788474;
+}
+
+
+/* Data Section Dividers */
+
+.data-section {
+    margin-top: 65px;
+    margin-bottom: 65px;
+    padding-top: 50px;
+    border-top: 1px solid #cdd3c5;
+}
+
+
+/* Data Section Headings */
+
+.data-section-heading,
+.data-section > .section-header {
+    margin-bottom: 30px;
+}
+
+.data-section-heading h2,
+.data-section > .section-header h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    color: #344536;
+    margin: 12px 0;
+}
+
+.data-section-heading p,
+.data-section > .section-header p {
+    color: #646e60;
+    line-height: 1.7;
+    max-width: 850px;
+}
+
+.data-section-heading .eyebrow,
+.data-section > .section-header .eyebrow {
+    color: #78966a;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+
+/* Bento Chart Grid */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* Chart Cards */
+
+.chart-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+
+    padding: 28px;
+    border: 1px solid #d5dcd0;
+    border-radius: 18px;
+
+    min-width: 0;
+    overflow: hidden;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.chart-card:hover {
+    box-shadow: 0 8px 25px rgba(52, 69, 54, 0.08);
+}
+
+
+/* Square Cards */
+
+.square-card,
+.bento-grid .chart-card:not(.wide-card) {
+    aspect-ratio: 1 / 1;
+}
+
+
+/* Wide Rectangular Cards */
+
+.wide-card {
+    grid-column: span 2;
+    min-height: 345px;
+}
+
+
+/* Cream Cards */
+
+.cream-card,
+.bento-grid .chart-card:not(.forest-card):not(.earth-card):not(.sage-card) {
+    background-color: #fcfaf3;
+    color: #344536;
+}
+
+
+/* Sage Green Cards */
+
+.sage-card {
+    background-color: #dfe7d9;
+    color: #344536;
+}
+
+
+/* Forest Green Cards */
+
+.forest-card {
+    background-color: #3c5140;
+    color: #f5f2e9;
+    border-color: #3c5140;
+}
+
+
+/* Earth Brown Cards */
+
+.earth-card {
+    background-color: #59473b;
+    color: #f5f2e9;
+    border-color: #59473b;
+}
+
+
+/* Chart Numbers */
+
+.chart-number {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #78966a;
+}
+
+
+/* Chart Titles and Descriptions */
+
+.chart-card h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 12px 0 8px;
+}
+
+.chart-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #646e60;
+    margin: 0;
+}
+
+
+/* Dark Card Text */
+
+.forest-card .chart-number,
+.earth-card .chart-number {
+    color: #c2cfb7;
+}
+
+.forest-card h2,
+.earth-card h2 {
+    color: #f5f2e9;
+}
+
+.forest-card p,
+.earth-card p {
+    color: #deded2;
+}
+
+
+/* Chart Canvas Containers */
+
+.chart-container,
+.bar-chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 1;
+    margin-top: 25px;
+}
+
+.square-card .chart-container,
+.square-card .bar-chart-container,
+.bento-grid .chart-card:not(.wide-card) .chart-container,
+.bento-grid .chart-card:not(.wide-card) .bar-chart-container {
+    min-height: 160px;
+}
+
+.wide-card .bar-chart-container {
+    height: 250px;
+    min-height: 250px;
+    flex: none;
+}
+
+
+/* Dataset Information */
+
+.data-footer,
+.dataset-section {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #cdd3c5;
+}
+
+.data-footer h3,
+.dataset-section h2 {
+    font-size: 16px;
+}
+
+.data-footer p,
+.dataset-section p {
+    font-size: 13px;
+    color: #646e60;
+    line-height: 1.7;
+    max-width: 850px;
+}
+
+.data-footer .eyebrow,
+.dataset-section .eyebrow {
+    color: #78966a;
+    font-size: 12px;
+}
+
+.data-footer a,
+.dataset-section a {
+    color: #526c49;
+}
+
+
+/* ========================================
+   05. Mushroom Guide
+======================================== */
+
+.guide-section {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.guide-header {
+    margin-bottom: 30px;
+}
+
+.guide-header h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.guide-header p {
+    line-height: 1.7;
+    color: #646e60;
+}
+
+.guide-note {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #646e60;
+    margin-top: 25px;
+}
+
+
+/* Search Box */
+
+.guide-search {
+    margin-bottom: 30px;
+}
+
+.guide-search label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.guide-search input {
+    width: 100%;
+    max-width: 450px;
+    padding: 14px 18px;
+
+    background-color: #fffefa;
+    border: 1px solid #c5cec0;
+    border-radius: 8px;
+
+    font-size: 14px;
+    color: #344536;
+}
+
+#guideCount {
+    font-size: 13px;
+    color: #646e60;
+    margin-top: 12px;
+}
+
+
+/* Guide Filter Buttons */
+
+.guide-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+.guide-filter {
+    padding: 10px 20px;
+
+    background-color: #faf9f3;
+    border: 1px solid #c5cec0;
+    border-radius: 25px;
+
+    color: #52634d;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.guide-filter:hover {
+    background-color: #dce5d7;
+    border-color: #a6b79e;
+}
+
+.guide-filter.active {
+    background-color: #526b50;
+    border-color: #526b50;
+    color: #ffffff;
+}
+
+.guide-filter:focus-visible {
+    outline: 2px solid #526b50;
+    outline-offset: 3px;
+}
+
+
+/* Mushroom Gallery */
+
+.mushroom-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+/* Mushroom Cards */
+
+.mushroom-card {
+    display: block;
+    width: 100%;
+    padding: 0;
+
+    background-color: #fffefa;
+    color: #344536;
+    border: 1px solid #d5dcd0;
+    border-radius: 14px;
+
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+
+    font-family: inherit;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.mushroom-card:hover {
+    transform: translateY(-4px);
+    background-color: #fffefa;
+    border-color: #a8b5a2;
+    box-shadow: 0 8px 20px rgba(70, 84, 72, 0.12);
+}
+
+.mushroom-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background-color: #e4e9df;
+}
+
+.mushroom-card-info {
+    display: block;
+    padding: 18px;
+    background-color: #fffefa;
+    border-top: 1px solid #d5dcd0;
+}
+
+.mushroom-card-name {
+    display: block;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.scientific-name {
+    display: block;
+    font-size: 14px;
+    font-style: italic;
+    color: #71806e;
+    line-height: 1.5;
+}
+
+.card-link {
+    display: block;
+    margin-top: 15px;
+    font-size: 12px;
+    color: #526c49;
+}
+
+
+/* Edibility Labels */
+
+.edibility-badge {
+    display: inline-block;
+    padding: 7px 15px;
+    margin-top: 10px;
+
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.edibility-badge.edible {
+    background-color: #dce8d7;
+    color: #3f6348;
+}
+
+.edibility-badge.poisonous {
+    background-color: #efded8;
+    color: #984c40;
+}
+
+.edibility-badge.other {
+    background-color: #eee4cd;
+    color: #806b39;
+}
+
+
+/* Mushroom Popup Background */
+
+.mushroom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+
+    background-color: rgba(168, 181, 162, 0.78);
+    backdrop-filter: blur(3px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.mushroom-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* Mushroom Information Card */
+
+.modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background-color: #fffefa;
+    border: 1px solid #c5cec0;
+    border-radius: 20px;
+
+    transform: translateY(16px);
+    transition: transform 0.3s ease;
+
+    box-shadow: 0 15px 45px rgba(70, 84, 72, 0.15);
+}
+
+.mushroom-modal.active .modal-card {
+    transform: translateY(0);
+}
+
+.modal-card > img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.modal-content {
+    padding: 30px;
+}
+
+.modal-content h2 {
+    font-size: 30px;
+    margin: 12px 0 5px;
+}
+
+#modalDescription {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #646e60;
+    margin: 25px 0;
+}
+
+
+/* Close Button */
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    border-radius: 50%;
+    background-color: #fffefa;
+    color: #465448;
+    font-size: 26px;
+}
+
+.close-modal:hover {
+    background-color: #e4e9df;
+    color: #344536;
+}
+
+
+/* Mushroom Characteristics */
+
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.feature-list div {
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #e4e9df;
+}
+
+.feature-list span {
+    display: block;
+    font-size: 12px;
+    color: #646e60;
+    margin-bottom: 7px;
+}
+
+.feature-list strong {
+    font-size: 14px;
+    color: #344536;
+}
+
+.modal-note {
+    margin-top: 25px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #646e60;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+
+/* ========================================
+   06. Nature Journal
+======================================== */
+
+.journal-section {
+    margin: 80px auto;
+    padding: 50px 30px;
+    background-color: #e5eade;
+    border-radius: 24px;
+    color: #354638;
+}
+
+.journal-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.journal-number {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #71836a;
+    margin-bottom: 12px;
+}
+
+.journal-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    margin: 10px 0;
+    color: #354638;
+}
+
+.journal-subtitle {
+    font-size: 15px;
+    font-style: italic;
+    color: #687962;
+    line-height: 1.6;
+}
+
+
+/* Journal Form */
+
+.journal-form-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 30px;
+
+    background-color: #faf8f1;
+    border: 1px solid #d5d9ce;
+    border-radius: 18px;
+}
+
+
+/* Photo Upload */
+
+.photo-upload {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 200px;
+
+    background-color: #edf0e7;
+    border: 2px dashed #a4b19a;
+    border-radius: 12px;
+
+    margin-bottom: 25px;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+
+    transition: background-color 0.3s;
+}
+
+.photo-upload:hover {
+    background-color: #dce5d5;
+}
+
+.upload-icon {
+    display: block;
+    font-size: 40px;
+    font-weight: normal;
+    color: #819476;
+    margin-bottom: 10px;
+}
+
+.photo-upload h3 {
+    font-size: 16px;
+    color: #475b43;
+    margin: 8px;
+}
+
+.photo-upload p {
+    font-size: 13px;
+    color: #70806b;
+    margin: 8px;
+}
+
+#journalPreview {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+#journalPreview[hidden],
+#uploadPlaceholder[hidden] {
+    display: none;
+}
+
+.photo-upload:focus-within {
+    outline: 2px solid #72866b;
+}
+
+
+/* Journal Form Fields */
+
+.journal-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.journal-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.journal-field label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #45553f;
+    margin-bottom: 9px;
+}
+
+.journal-field input,
+.journal-field select,
+.journal-field textarea {
+    width: 100%;
+    padding: 13px;
+
+    font-family: inherit;
+    font-size: 14px;
+    color: #354638;
+
+    background-color: #ffffff;
+    border: 1px solid #ccd4c5;
+    border-radius: 8px;
+}
+
+.journal-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.journal-field input:focus,
+.journal-field select:focus,
+.journal-field textarea:focus {
+    outline: none;
+    border-color: #829779;
+    box-shadow: 0 0 0 3px #e0e8da;
+}
+
+
+/* Save Observation Button */
+
+.journal-save-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #687e60;
+    color: white;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+
+    transition: background-color 0.3s;
+}
+
+.journal-save-button:hover {
+    background-color: #52694b;
+}
+
+.journal-save-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.journal-privacy {
+    text-align: center;
+    font-size: 12px;
+    color: #778272;
+    margin-top: 15px;
+}
+
+#journalStatus {
+    color: #52694b;
+    font-size: 13px;
+    text-align: center;
+}
+
+
+/* Saved Observations */
+
+.journal-results {
+    margin-top: 50px;
+}
+
+.journal-results h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: normal;
+    text-align: center;
+    color: #354638;
+    margin-bottom: 10px;
+}
+
+#journalCount {
+    text-align: center;
+    font-size: 13px;
+    color: #71836a;
+    margin-bottom: 25px;
+}
+
+.journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+
+/* Observation Cards */
+
+.observation-card {
+    background-color: #faf8f1;
+    border: 1px solid #d4dacd;
+    border-radius: 14px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.observation-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.observation-info {
+    padding: 20px;
+    overflow-wrap: anywhere;
+}
+
+.observation-date {
+    font-size: 12px;
+    color: #788672;
+    margin-bottom: 8px;
+}
+
+.observation-location {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: #354638;
+    margin: 8px 0;
+}
+
+.observation-habitat {
+    display: inline-block;
+    background-color: #e1e8da;
+    color: #52694b;
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+.observation-notes {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #52604e;
+    white-space: pre-wrap;
+    margin: 15px 0;
+}
+
+
+/* Delete Observation Button */
+
+.observation-delete {
+    display: block;
+    margin-left: auto;
+    padding: 6px 10px;
+
+    color: #8b6b5f;
+    background: transparent;
+
+    border: 1px solid #d9cec5;
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.observation-delete:hover {
+    background-color: #eee4dd;
+}
+
+
+/* Empty Journal */
+
+.journal-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 35px;
+    border: 1px dashed #b4c0ac;
+    border-radius: 12px;
+    color: #71836a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   07. Footer
+======================================== */
+
+.site-footer {
+    background-color: #344638;
+    color: #d4dfce;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+.site-footer p {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+
+/* ========================================
+   08. Spore Cursor Effect
+======================================== */
+
+.spore {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    border-radius: 50%;
+    animation: spore-float 1.5s ease-out forwards;
+}
+
+@keyframes spore-float {
+
+    from {
+        opacity: 0.8;
+        transform: translate(0, 0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate(0, -35px) scale(0.4);
+    }
+
+}
+
+
+/* ========================================
+   09. Responsive Design
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .site-navigation {
+        flex-direction: column;
+    }
+
+    .home-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .journal-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .square-card,
+    .bento-grid .chart-card:not(.wide-card) {
+        aspect-ratio: auto;
+        min-height: 420px;
+    }
+
+    .chart-card {
+        padding: 22px;
+    }
+
+    .square-card .chart-container,
+    .square-card .bar-chart-container,
+    .bento-grid .chart-card:not(.wide-card) .chart-container,
+    .bento-grid .chart-card:not(.wide-card) .bar-chart-container {
+        min-height: 270px;
+    }
+
+}
+
+
+@media (max-width: 800px) {
+
+    .dashboard {
+        padding: 30px 20px;
+    }
+
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .wide-card {
+        grid-column: span 1;
+    }
+
+    .mushroom-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .guide-header h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .home-hero {
+        min-height: 75vh;
+        padding: 50px 20px;
+    }
+
+    .home-hero .home-eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .home-hero .home-description {
+        font-size: 15px;
+    }
+
+    .home-data-visual {
+        gap: 12px;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .bento-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .square-card,
+    .wide-card {
+        grid-column: span 1;
+        aspect-ratio: auto;
+    }
+
+    .square-card,
+    .bento-grid .chart-card:not(.wide-card) {
+        min-height: 420px;
+    }
+
+    .wide-card {
+        min-height: 360px;
+    }
+
+    .chart-card {
+        padding: 20px;
+    }
+
+    .chart-card h2 {
+        font-size: 23px;
+    }
+
+    .data-section-heading h2,
+    .data-section > .section-header h2 {
+        font-size: 28px;
+    }
+
+    .wide-card .bar-chart-container {
+        height: 250px;
+        min-height: 250px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    /* Navigation */
+
+    .site-header {
+        padding: 20px 15px;
+    }
+
+    .site-logo {
+        font-size: 21px;
+        text-align: center;
+    }
+
+    .site-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .site-nav a {
+        font-size: 12px;
+    }
+
+
+    /* Home Page */
+
+    .home-statistics {
+        padding: 25px 5px;
+    }
+
+    .stat-item {
+        padding: 10px 5px;
+    }
+
+    .stat-item h2 {
+        font-size: 28px;
+    }
+
+    .stat-item p {
+        font-size: 11px;
+    }
+
+    .home-explore {
+        padding: 40px 20px;
+    }
+
+    .home-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Data Explorer */
+
+    .control-panel {
+        padding: 22px;
+    }
+
+    .filter-heading h2 {
+        font-size: 21px;
+    }
+
+    .control-panel .filter-container {
+        gap: 9px;
+    }
+
+    .control-panel .filter-group select {
+        font-size: 12px;
+        padding: 10px 32px 10px 15px;
+        min-height: 40px;
+        background-position: right 10px center;
+    }
+
+    .control-panel .sample-summary {
+        padding-right: 0;
+    }
+
+    .control-panel #sampleCount {
+        font-size: 30px;
+    }
+
+    .control-panel #resetButton {
+        position: static;
+        margin-top: 8px;
+        font-size: 12px;
+        padding: 10px 18px;
+    }
+
+
+    /* Mushroom Guide */
+
+    .guide-filters {
+        gap: 8px;
+    }
+
+    .guide-filter {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+
+    /* Nature Journal */
+
+    .journal-section {
+        padding: 30px 15px;
+    }
+
+    .journal-form-card {
+        padding: 20px;
+    }
+
+    .journal-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .journal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-heading h2 {
+        font-size: 30px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .chart-card {
+        padding: 18px;
+    }
+
+    .chart-container,
+    .bar-chart-container {
+        height: 250px;
+    }
+
+    .mushroom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mushroom-modal {
+        padding: 12px;
+    }
+
+    .modal-card > img {
+        height: 230px;
+    }
+
+    .modal-content {
+        padding: 22px;
+    }
+
+}
+
+
+/* ========================================
+   10. Reduced Motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .mushroom-card,
+    .mushroom-modal,
+    .modal-card,
+    .home-card,
+    .explore-button {
+        transition: none;
+    }
+
+    .explore-button:hover,
+    .home-card:hover,
+    .mushroom-card:hover {
+        transform: none;
+    }
+
+    .spore {
+        display: none;
+    }
+
+}
